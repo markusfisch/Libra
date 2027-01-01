@@ -148,8 +148,11 @@ class IssuesFragment : Fragment() {
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
-		outState.putLong(ISSUES_ID, adapter.selectedId)
-		outState.putInt(POSITION_ID, adapter.selectedPosition)
+		super.onSaveInstanceState(outState)
+		if (::adapter.isInitialized) {
+			outState.putLong(ISSUES_ID, adapter.selectedId)
+			outState.putInt(POSITION_ID, adapter.selectedPosition)
+		}
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
