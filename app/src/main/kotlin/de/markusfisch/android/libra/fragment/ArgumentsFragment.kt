@@ -157,7 +157,10 @@ class ArgumentsFragment : Fragment() {
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
-		outState.putLong(ARGUMENTS_ID, adapter.selectedId)
+		super.onSaveInstanceState(outState)
+		if (::adapter.isInitialized) {
+			outState.putLong(ARGUMENTS_ID, adapter.selectedId)
+		}
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
